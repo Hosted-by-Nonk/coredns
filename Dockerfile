@@ -1,3 +1,5 @@
+ARG COREDNS_VERSION=1.14.2
+
 FROM debian:stable-slim
 
 RUN export DEBCONF_NONINTERACTIVE_SEEN=true \
@@ -9,7 +11,7 @@ RUN export DEBCONF_NONINTERACTIVE_SEEN=true \
     && apt-get -yyqq install curl ca-certificates libcap2-bin \
     && apt-get clean
 
-COPY --from=coredns/coredns:1.13.2 /coredns /coredns
+COPY --from=coredns/coredns:${COREDNS_VERSION} /coredns /coredns
 RUN setcap cap_net_bind_service=+ep /coredns
 
 HEALTHCHECK --interval=5s --timeout=5s --retries=1 \
